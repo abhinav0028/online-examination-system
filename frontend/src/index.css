@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FFFFFF;
+    --text-primary: #0A0A0A;
+    --text-secondary: #4A4A4A;
+    --glow-primary: #60B1FF;
+    --glow-secondary: #319AFF;
+    --accent: rgba(0, 132, 255, 0.8);
+    --star: #FF801E;
+    --glass-bg: rgba(255, 255, 255, 0.3);
+    --glass-border: rgba(0, 0, 0, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.25);
+  }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply relative overflow-hidden text-white font-medium py-2.5 px-5 rounded-xl transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+    background: rgba(0, 132, 255, 0.8);
+  }
+  
+  .btn-outline {
+    @apply border border-gray-300 bg-white text-gray-700 font-medium py-2 px-4 rounded-xl hover:bg-gray-50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  /* Inputs */
+  .input-field {
+    @apply w-full bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-300;
+  }
+  
+  /* Default Card */
+  .card {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-sm p-6 relative overflow-hidden transition-all duration-300;
+  }
+
+  /* Liquid Glass Navbar */
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 16px;
+    box-shadow: inset 0px 4px 4px 0px rgba(255, 255, 255, 0.25);
+  }
+
+  /* Glass CTA Button */
+  .glass-cta {
+    background: rgba(0, 132, 255, 0.8);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    border-radius: 16px;
+    box-shadow: inset 0px 4px 4px 0px rgba(255, 255, 255, 0.35);
+    @apply text-white font-medium transition-all duration-300 hover:scale-[1.02] hover:brightness-110;
+  }
+
+  /* Glass Badge */
+  .glass-badge {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    @apply rounded-full;
+  }
+}
